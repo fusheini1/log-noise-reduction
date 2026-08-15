@@ -1,0 +1,92 @@
+{
+    "input": {},
+    "normalization": {
+        "category_classification": {
+            "enabled": true,
+            "fallback_category": "unknown",
+            "priority": [
+                "auth.mfa",
+                "auth.token",
+                "auth.session",
+                "auth.account_change",
+                "system.health",
+                "auth.failure",
+                "auth.admin",
+                "auth.success",
+                "system.error"
+            ],
+            "keywords": {
+                "auth.mfa": [
+                    "mfa", "multi factor", "two factor", "2fa", "otp", "authenticator",
+                    "mfa required", "mfa challenge"
+                ],
+                "auth.token": [
+                    "token", "jwt", "oauth", "bearer", "expired token", "token refresh",
+                    "refresh token", "token rotated"
+                ],
+                "auth.session": [
+                    "session started", "session ended", "session expired", "session timeout",
+                    "session created", "session destroyed"
+                ],
+                "auth.account_change": [
+                    "password change", "password reset", "password changed", "account created",
+                    "account deleted", "account update", "account locked", "account unlocked",
+                    "user created", "user deleted", "email changed", "profile updated",
+                    "role changed"
+                ],
+                "system.health": [
+                    "health", "healthz", "heartbeat", "liveness", "readiness", "uptime",
+                    "status check", "status=ok"
+                ],
+                "auth.failure": [
+                    "failure", "failed", "denied", "invalid password", "access denied",
+                    "unauthorized", "forbidden", "invalid credentials", "authentication failed",
+                    "login failed", "rejected", "auth failed"
+                ],
+                "auth.admin": [
+                    "admin", "administrator", "sudo", "privilege", "role granted",
+                    "privilege escalation"
+                ],
+                "auth.success": [
+                    "login success", "auth login success", "authentication success",
+                    "login succeeded", "logged in", "signed in", "sign in", "authenticated",
+                    "success"
+                ],
+                "system.error": [
+                    "exception", "stack trace", "segfault", "out of memory", "panic", "crash",
+                    "unhandled", "internal server error", "server error", "null pointer",
+                    "timeout"
+                ]
+            },
+            "keyword_sources": [
+                "message", "event_type", "action", "outcome", "method", "reason", "status",
+                "service"
+            ]
+        }
+    },
+    "templates": {
+        "mode": "hybrid",
+        "similarity_threshold": 0.95
+    },
+    "grouping": {
+        "keys": ["signature", "category", "severity", "service"],
+        "include_outcome": true,
+        "max_samples_per_cluster": 3,
+        "max_field_summary_values": 5
+    },
+    "scoring": {
+        "suppress_threshold": 0.8,
+        "review_threshold": 0.4,
+        "alert_threshold": 0.2,
+        "high_count_threshold": 10,
+        "distinct_user_threshold": 5,
+        "distinct_ip_threshold": 3
+    },
+    "redaction": {},
+    "output": {
+        "indent": 2,
+        "sort_keys": true,
+        "include_samples": true,
+        "max_samples_per_cluster": 3
+    }
+}

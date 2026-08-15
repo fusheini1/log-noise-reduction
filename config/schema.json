@@ -1,0 +1,154 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://log-noise-reduction.local/schema/config.schema.json",
+    "title": "Log Noise Reduction Pipeline configuration",
+    "description": "Editor/IDE validation schema. Runtime validation remains authoritative in log_noise_reduction/config.py.",
+    "type": "object",
+    "properties": {
+        "input": {
+            "type": "object",
+            "description": "Input handling configuration. Will be tightened when the input section is implemented.",
+            "additionalProperties": true
+        },
+        "normalization": {
+            "type": "object",
+            "properties": {
+                "category_classification": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "fallback_category": {
+                            "type": "string"
+                        },
+                        "priority": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "keywords": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "keyword_sources": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "templates": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "strict",
+                        "adaptive",
+                        "hybrid"
+                    ]
+                },
+                "similarity_threshold": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 1.0
+                }
+            }
+        },
+        "grouping": {
+            "type": "object",
+            "description": "Event grouping configuration: grouping keys, outcome separation, sample and field-summary limits.",
+            "properties": {
+                "keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "include_outcome": {
+                    "type": "boolean"
+                },
+                "max_samples_per_cluster": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "max_field_summary_values": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "additionalProperties": true
+        },
+        "scoring": {
+            "type": "object",
+            "description": "Noise scoring configuration: action thresholds and indicator count thresholds.",
+            "properties": {
+                "suppress_threshold": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 1.0
+                },
+                "review_threshold": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 1.0
+                },
+                "alert_threshold": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 1.0
+                },
+                "high_count_threshold": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "distinct_user_threshold": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "distinct_ip_threshold": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "additionalProperties": true
+        },
+        "redaction": {
+            "type": "object",
+            "description": "Redaction configuration. Will be tightened when the redaction section is implemented.",
+            "additionalProperties": true
+        },
+        "output": {
+            "type": "object",
+            "description": "Output/reporting configuration: JSON formatting and sample limits.",
+            "properties": {
+                "indent": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "sort_keys": {
+                    "type": "boolean"
+                },
+                "include_samples": {
+                    "type": "boolean"
+                },
+                "max_samples_per_cluster": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "additionalProperties": true
+        }
+    },
+    "additionalProperties": true
+}
