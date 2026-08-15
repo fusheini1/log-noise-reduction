@@ -1,0 +1,7 @@
+{
+  "alert_events": 260,
+  "generation_timestamp": "1970-01-01T00:00:00Z",
+  "noise_events": 1740,
+  "seed": 1337,
+  "total_events": 2000
+}
